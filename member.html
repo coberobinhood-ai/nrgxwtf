@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Member List</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Kanit', sans-serif;
+    }
+
+    html, body {
+      height: 100%;
+      overflow-x: hidden;
+    }
+
+    /* 🌄 พื้นหลัง */
+    .background {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: url('bg2.jpg') center center / cover no-repeat;
+      z-index: -3;
+    }
+
+    /* 💫 ชั้น Overlay มืด + อนิเมชัน */
+    .background-overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: radial-gradient(circle at 20% 20%, rgba(0,255,255,0.25), transparent 60%),
+                  radial-gradient(circle at 80% 80%, rgba(255,0,255,0.2), transparent 60%);
+      animation: pulse 10s infinite alternate ease-in-out;
+      z-index: -2;
+    }
+
+    @keyframes pulse {
+      0% {
+        background-position: 20% 20%, 80% 80%;
+        filter: hue-rotate(0deg);
+      }
+      100% {
+        background-position: 80% 30%, 30% 70%;
+        filter: hue-rotate(360deg);
+      }
+    }
+
+    /* ชั้นมืดโปร่ง */
+    .overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      z-index: -1;
+    }
+
+    /* 🔙 ปุ่ม Home */
+    .home-btn {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      background: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      font-size: 0.95rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      transition: transform 0.2s;
+      z-index: 10;
+    }
+
+    .home-btn:hover {
+      transform: scale(1.05);
+    }
+
+    /* 🎶 ปุ่มควบคุมเพลง */
+    .music-control {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: rgba(255,255,255,0.9);
+      border-radius: 25px;
+      padding: 8px 15px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.3);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      font-size: 0.9rem;
+      gap: 5px;
+      transition: 0.3s;
+      z-index: 10;
+    }
+
+    .music-control:hover {
+      background: rgba(255,255,255,1);
+    }
+
+    .music-icon {
+      font-size: 1.2rem;
+    }
+
+    /* 🧍‍♂️ ส่วนสมาชิก */
+    .section {
+      max-width: 1000px;
+      margin: 120px auto 60px;
+      padding: 0 20px;
+      color: white;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+      text-shadow: 0 0 10px #00e0ff;
+    }
+
+    .divider {
+      width: 150px;
+      height: 3px;
+      background: #00e0ff;
+      margin: 0 auto 30px;
+      border-radius: 5px;
+      box-shadow: 0 0 15px #00e0ff;
+    }
+
+    /* การ์ดสมาชิก */
+    .member-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .member-card {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 15px;
+      padding: 12px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      backdrop-filter: blur(5px);
+      box-shadow: 0 0 10px rgba(0,0,0,0.3);
+      transition: transform 0.3s, box-shadow 0.3s;
+      color: white;
+    }
+
+    .member-card:hover {
+      transform: translateY(-5px) scale(1.02);
+      box-shadow: 0 0 20px rgba(0,224,255,0.8);
+    }
+
+    .member-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .profile-img {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #00e0ff;
+    }
+
+    .member-name {
+      font-size: 1rem;
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .facebook-btn {
+      background: #1877F2;
+      border: none;
+      color: white;
+      border-radius: 50%;
+      width: 35px;
+      height: 35px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+
+    .facebook-btn:hover {
+      background: #0d5fd8;
+    }
+  </style>
+</head>
+<body>
+  <div class="background"></div>
+  <div class="background-overlay"></div>
+  <div class="overlay"></div>
+
+  <!-- ปุ่ม Home -->
+  <button class="home-btn" onclick="window.location.href='index.html'">🏠 Home</button>
+
+  <!-- เพลงพื้นหลัง -->
+  <audio id="bgMusic" loop>
+    <source src="bg-music.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="music-control" onclick="toggleMusic()">
+    <span class="music-icon">🎵</span> เปิด/ปิดเพลง
+  </div>
+
+  <!-- 🟠 หมวด THEBOSS -->
+  <section class="section">
+    <div class="section-title">THEBOSS NIRUNGRAN</div>
+    <div class="divider"></div>
+    <div class="member-grid">
+      <div class="member-card">
+        <div class="member-info">
+          <img src="https://scontent.fbkk35-1.fna.fbcdn.net/v/t39.30808-6/558148606_754871417553017_3975266173790148741_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=6ee11a&_nc_eui2=AeGCQ5pgbDAX2pZ7eaJnjOf1PGFxPjiA1w88YXE-OIDXDz2MZiN0OlVTLrEJ373lYEaNr14RFitaeVLUVKnU5VNH&_nc_ohc=jK7UyLjmTNsQ7kNvwHqWUuT&_nc_oc=AdngIRmIyiH12dBCHGVl2Mhnio9uvr1dkpwVei4r_4UaLje8WzjbmW8YuYjyrk8LztlGerdso8CLP9bWGrXA0mL5&_nc_zt=23&_nc_ht=scontent.fbkk35-1.fna&_nc_gid=HY0Erp7PzS4PCNzCs3XgsA&oh=00_Afdzks_n-WcE-vx7mV0Rv94shy-uuumaS6rvmhK24-Gl9Q&oe=68E9B603" class="profile-img">
+          <div class="member-name">Yod Makeawish</div>
+        </div>
+        <a href="https://www.facebook.com/yodteamspeak" target="_blank" class="facebook-btn">f</a>
+      </div>
+      
+       <div class="member-card">
+        <div class="member-info">
+          <img src="https://scontent.fbkk35-1.fna.fbcdn.net/v/t39.30808-6/557236236_786810054237518_1042204300159869709_n.jpg?_nc_cat=110&ccb=1-7&_nc_sid=6ee11a&_nc_eui2=AeEDMCFDMS0dWLfNz7HJf36QqKAa7syi4xyooBruzKLjHMw5uY3dhFjCIwBvn6ExY5-mOQENlki6hKRP_xHzso1j&_nc_ohc=E0fvI2nB9U8Q7kNvwGo3F30&_nc_oc=AdlHBI7l57p67rq_UsuoZ0ZcphBW3GB6SwEtCIuqWuhkiywMC3XSrWLDvnt3HwUDN2v0V3Bixk6e-lTXKIMHPM72&_nc_zt=23&_nc_ht=scontent.fbkk35-1.fna&_nc_gid=zNrmo4xVEBffUA8oJuBGCQ&oh=00_AfckieB10khyGUQrQmProoNUoFV1mRVN2bDpQZn52Cr-ug&oe=68E9CE1C" class="profile-img">
+          <div class="member-name">Iris Radapdoctox</div>
+        </div>
+        <a href="https://www.facebook.com/iris.w.manjux" target="_blank" class="facebook-btn">f</a>
+      </div>     
+    </div>
+  </section>
+
+  <!-- 🟣 หมวด KINGS -->
+  <section class="section">
+    <div class="section-title">KINGS NIRUNGRAN</div>
+    <div class="divider"></div>
+    <div class="member-grid">
+      <div class="member-card">
+        <div class="member-info">
+          <img src="" class="profile-img">
+          <div class="member-name">เทส</div>
+        </div>
+        <a href="https://facebook.com/" target="_blank" class="facebook-btn">f</a>
+      </div>
+
+      <div class="member-card">
+        <div class="member-info">
+          <img src="" class="profile-img">
+          <div class="member-name">เทส</div>
+        </div>
+        <a href="https://facebook.com/" target="_blank" class="facebook-btn">f</a>
+      </div>
+
+      <div class="member-card">
+        <div class="member-info">
+          <img src="" class="profile-img">
+          <div class="member-name">เทส</div>
+        </div>
+        <a href="https://facebook.com/" target="_blank" class="facebook-btn">f</a>
+      </div>
+
+      <div class="member-card">
+        <div class="member-info">
+          <img src="" class="profile-img">
+          <div class="member-name">เทส</div>
+        </div>
+        <a href="https://facebook.com/" target="_blank" class="facebook-btn">f</a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const music = document.getElementById('bgMusic');
+    let isPlaying = false;
+
+    function toggleMusic() {
+      if (isPlaying) {
+        music.pause();
+      } else {
+        music.play();
+      }
+      isPlaying = !isPlaying;
+    }
+  </script>
+</body>
+</html>

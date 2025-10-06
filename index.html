@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NRGXWTF</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Kanit', sans-serif;
+    }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+    }
+
+    /* 🌊 พื้นหลังเคลื่อนไหว */
+    .background {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('bg.png') center center / cover no-repeat;
+      animation: moveBg 30s linear infinite;
+      z-index: -2;
+      filter: brightness(0.5);
+    }
+
+    @keyframes moveBg {
+      0% { background-position: 0 0; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0 0; }
+    }
+
+    /* ชั้นโปร่งเบาๆ */
+    .overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: radial-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.8));
+      z-index: -1;
+    }
+
+    /* 📝 ส่วนกลางทั้งหมด */
+    .container {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100%;
+      text-align: center;
+      padding-bottom: 100px; /* เว้นด้านล่างให้ส่วน Partner ไม่ชน */
+    }
+
+    /* หัวข้อ */
+    h1 {
+      font-size: 2.5rem;
+      color: white;
+      text-shadow: 0 0 15px #00e0ff, 0 0 30px #00e0ff;
+      animation: glow 3s ease-in-out infinite alternate;
+      margin-bottom: 30px; /* เว้นช่องเหนือปุ่ม */
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #00e0ff; }
+      to { text-shadow: 0 0 25px #00e0ff, 0 0 50px #00e0ff; }
+    }
+
+    /* ปุ่ม view memberlist */
+    .btn {
+      font-size: 1.5rem;
+      padding: 12px 35px;
+      background: linear-gradient(45deg, #00e0ff, #0072ff);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(0, 224, 255, 0.7);
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::before {
+      content: "";
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: rgba(255, 255, 255, 0.3);
+      transform: skewX(-45deg);
+      transition: 0.5s;
+    }
+
+    .btn:hover::before {
+      left: 200%;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 30px rgba(0, 224, 255, 1);
+    }
+
+    /* เครดิต */
+    .credit {
+      margin-top: 25px;
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.8);
+    }
+
+    /* ปุ่มควบคุมเพลง */
+    .music-control {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: rgba(0,0,0,0.6);
+      border: 2px solid #00e0ff;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 30px;
+      cursor: pointer;
+      backdrop-filter: blur(5px);
+      transition: background 0.3s;
+      font-size: 0.9rem;
+    }
+
+    .music-control:hover {
+      background: rgba(0,0,0,0.8);
+    }
+
+    /* 🔹 Partner & Support Section */
+    .footer-section {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      padding: 15px 0;
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(5px);
+    }
+
+    .footer-title {
+      color: #00e0ff;
+      font-size: 1rem;
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .footer-text {
+      color: white;
+      font-size: 0.85rem;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+  <div class="background"></div>
+  <div class="overlay"></div>
+
+  <div class="container">
+    <h1>ระบบตรวจสอบรายชื่อสมาชิก</h1>
+
+    <button class="btn" onclick="window.location.href='member.html'">
+      View Memberlist
+    </button>
+
+    <div class="credit">@power by yodteamdcnx</div>
+  </div>
+
+  <!-- Partner & Support -->
+  <div class="footer-section">
+    <div class="footer-title">Partner</div>
+    <div class="footer-text">NRGX | DCNX | YODTEAM</div>
+    <div class="footer-title" style="margin-top:8px;">Support By</div>
+    <div class="footer-text">Winterfell Unfair Semipro</div>
+  </div>
+
+  <!-- เพลงพื้นหลัง -->
+  <audio id="bgMusic" loop>
+    <source src="bg-music.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- ปุ่มเปิด/ปิดเพลง -->
+  <div class="music-control" onclick="toggleMusic()">เปิด/ปิดเพลง</div>
+
+  <script>
+    const music = document.getElementById('bgMusic');
+    let isPlaying = false;
+
+    function toggleMusic() {
+      if (isPlaying) {
+        music.pause();
+      } else {
+        music.play();
+      }
+      isPlaying = !isPlaying;
+    }
+  </script>
+</body>
+</html>
